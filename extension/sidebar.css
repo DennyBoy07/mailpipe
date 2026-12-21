@@ -1,0 +1,16 @@
+#mailpipe-sidebar{position:fixed;top:0;right:0;width:320px;height:100vh;background:#fff;border-left:1px solid #dadce0;z-index:9999;display:flex;flex-direction:column;font-family:Roboto,Arial,sans-serif;font-size:14px;box-shadow:-2px 0 8px rgba(0,0,0,.15)}
+#mailpipe-sidebar.mp-hidden{width:44px}
+#mailpipe-sidebar.mp-hidden .mp-body{display:none}
+#mailpipe-sidebar .mp-head{background:#4f46e5;color:#fff;padding:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+#mailpipe-sidebar .mp-close{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#mailpipe-sidebar .mp-body{padding:12px;overflow-y:auto}
+#mailpipe-sidebar .mp-input{width:100%;margin:6px 0;padding:8px;border:1px solid #dadce0;border-radius:6px}
+#mailpipe-sidebar .mp-btn{display:inline-block;background:#4f46e5;color:#fff;border:0;border-radius:6px;padding:8px 12px;margin:6px 4px 6px 0;cursor:pointer;text-decoration:none}
+#mailpipe-sidebar .mp-secondary{background:#64748b}
+#mailpipe-sidebar .mp-muted{color:#5f6368;font-size:12px}
+#mailpipe-sidebar .mp-error{color:#b3261e}
+#mailpipe-sidebar .mp-ok{color:#137333}
+.mp-tag{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:999px;padding:1px 8px;font-size:11px;margin-left:8px;font-weight:600}
+#mailpipe-sidebar .mp-stage{margin:10px 0 4px;font-size:13px}
+#mailpipe-sidebar .mp-stage-list{min-height:28px;border:1px dashed #dadce0;border-radius:6px;padding:4px;margin-bottom:8px}
+#mailpipe-sidebar .mp-chip{background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:5px 8px;margin:3px 0;cursor:grab;font-size:13px}
