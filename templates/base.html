@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/static/style.css">
+<title>{% block title %}MailPipe{% endblock %} — MailPipe</title></head>
+<body><header><a class="logo" href="/dashboard">📬 MailPipe</a>
+<nav><a href="/dashboard">Dashboard</a><a href="/pipelines">Pipelines</a>
+<a href="/contacts">Contacts</a><a href="/orgs">Orgs</a><a href="/merge">Mail Merge</a><a href="/send-later">Send later</a>
+<a href="/snippets">Snippets</a><a href="/tasks">Tasks</a><a href="/reports">Reports</a>
+<a href="/automations">Automations</a><a href="/ai">AI</a><a href="/api-docs">API</a>
+<a href="/settings">Settings</a></nav>
+<form class="search" action="/search" method="get"><input name="q" placeholder="Search boxes &amp; contacts"></form>
+{% if current_user_obj %}<span class="user">{{ current_user_obj.email }} ({{ current_user_obj.role }})</span> <a href="/logout">Logout</a>{% endif %}
+</header>
+<main>{% with m=get_flashed_messages() %}{% if m %}<div class="flash">{% for x in m %}<p>{{ x }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main>
+<footer>MailPipe — free open-source CRM inside Gmail. Demo mode: no real Gmail sending without a BYOK key in Settings.</footer>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{});}</script>
+</body></html>

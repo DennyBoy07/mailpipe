@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Shared thread{% endblock %}
+{% block content %}<h1>Shared thread</h1><p><b>{{ share.subject }}</b></p><pre>{{ share.body }}</pre>
+<p><small>Thread {{ share.thread_id }} · shared via MailPipe public link</small></p>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Team{% endblock %}
+{% block content %}<h1>Team, roles &amp; permissions</h1>
+<table><tr><th>Email</th><th>Name</th><th>Role</th><th>Archived</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.email }}</td><td>{{ u.name }}</td><td>{{ u.role }}</td><td>{{ "yes" if u.archived else "no" }}</td>
+<td><form method="post" class="inline"><input type="hidden" name="user_id" value="{{ u.id }}">
+<select name="role"><option value="admin">admin</option><option value="member">member</option><option value="viewer">viewer</option></select>
+<button name="action" value="role">Set role</button>
+{% if not u.archived %}<button name="action" value="archive">Archive user</button>{% else %}<button name="action" value="restore">Restore</button>{% endif %}</form></td></tr>{% endfor %}</table>
+<h2>Add teammate</h2><form method="post" class="inline"><input type="hidden" name="action" value="add">
+<input name="email" type="email" placeholder="Email" required><input name="name" placeholder="Name"><input name="password" placeholder="Password" value="demo1234">
+<select name="role"><option value="member">member</option><option value="admin">admin</option><option value="viewer">viewer</option></select><button>Add</button></form>
+<p>Archived users keep their email history but no longer use a licence seat.</p>
+<h2>Data validation rules</h2><ul>{% for r in rules %}<li>Pipeline {{ r.pipeline_id }}: {{ r.rule }} — {{ r.message }}</li>{% endfor %}</ul>
+<form method="post" action="/validation-rules" class="inline"><select name="pipeline_id">{% for p in pipelines %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+<input name="rule" placeholder="Rule, e.g. Value required before Proposal"><input name="message" placeholder="Message shown to user"><button>Add rule</button></form>
+{% endblock %}

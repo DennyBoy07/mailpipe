@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Tracking{% endblock %}
+{% block content %}<h1>Email tracking</h1>
+<p>Open tracking uses a hidden 1×1 pixel; link clicks go through /c/ redirects. Per-thread activity is shown in the extension sidebar.</p>
+<h2>Recipients</h2><table><tr><th>Email</th><th>Status</th><th>Opened</th><th>Clicked</th></tr>
+{% for r in recipients %}<tr><td>{{ r.email }}</td><td>{{ r.status }}</td><td>{{ r.opened }}</td><td>{{ r.clicked }}</td></tr>{% endfor %}</table>
+<h2>Recent events</h2><ul>{% for e in events %}<li>[{{ e.kind }}] token {{ e.token }} — {{ e.detail }} <small>{{ e.created_at }}</small></li>{% endfor %}</ul>
+{% endblock %}

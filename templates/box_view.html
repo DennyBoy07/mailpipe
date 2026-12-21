@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block title %}{{ box.name }}{% endblock %}
+{% block content %}<h1>{{ box.name }}</h1>
+<p>Pipeline: <a href="/pipelines/{{ pipeline.id }}">{{ pipeline.name }}</a> · Thread: {{ box.thread_id or "—" }}</p>
+<h2>Magic columns (auto)</h2>
+<ul><li>Last interaction: {{ magic.last_interaction or "—" }} ({{ magic.last_interaction_type }})</li>
+<li>Days in stage: {{ magic.days_in_stage }} · Freshness: {{ magic.freshness }}</li>
+<li>Total activity: {{ magic.total_activity }} · Emails {{ magic.email_count }} · Calls {{ magic.call_count }} · Meetings {{ magic.meeting_count }}</li>
+<li>Comments {{ magic.comment_count }} · Files {{ magic.file_count }} · Followers {{ magic.follower_count }} · Creator {{ magic.creator }}</li></ul>
+<h2>Stage</h2><form method="post" action="/boxes/{{ box.id }}/move" class="inline"><select name="stage_id">{% for s in stages %}<option value="{{ s.id }}" {% if s.id==box.stage_id %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select><button>Move stage</button></form>
+<form method="post" action="/boxes/{{ box.id }}/follow" class="inline"><button>{% if following %}Unfollow{% else %}Follow box{% endif %} ({{ followers }})</button></form>
+<h2>Fields</h2><table>{% for c in columns %}<tr><td>{{ c.name }} ({{ c.kind }})</td><td>
+{% if c.kind=='formula' %}<b>{{ formulas.get(c.id,'') }}</b> <small>formula: {{ c.formula }}</small>
+{% elif c.kind=='action' %}<form method="post" action="/boxes/{{ box.id }}/action" class="inline"><input type="hidden" name="action" value="{{ c.action }}"><button>{{ c.name }}</button></form>
+{% elif c.kind=='magic' %}<i>auto — see magic columns above</i>
+{% else %}<form method="post" action="/boxes/{{ box.id }}/field" class="inline"><input type="hidden" name="column_id" value="{{ c.id }}"><input name="value" value="{{ vals.get(c.id,'') }}"><button>Save</button></form>{% endif %}
+</td></tr>{% endfor %}</table>
+<h2>People</h2><ul>{% for c in contacts %}<li><a href="/contacts/{{ c.id }}">{{ c.name }}</a> — {{ c.title }} at {{ c.company }}</li>{% else %}<li>No contacts linked.</li>{% endfor %}</ul>
+<form method="post" action="/boxes/{{ box.id }}/contact" class="inline"><select name="contact_id">{% for c in all_contacts %}<option value="{{ c.id }}">{{ c.name }} ({{ c.email }})</option>{% endfor %}</select><button>Link contact</button></form>
+<h2>Linked boxes</h2><ul>{% for b in linked %}<li><a href="/boxes/{{ b.id }}">{{ b.name }}</a></li>{% else %}<li>None.</li>{% endfor %}</ul>
+<form method="post" action="/boxes/{{ box.id }}/link" class="inline"><select name="linked_box_id">{% for b in all_boxes %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}</select><button>Link box</button></form>
+<h2>Comments (@-mentions)</h2><ul>{% for cm in comments %}<li>{{ cm.body }} <small>{{ cm.created_at }}{% if cm.mentions %} · mentioned: {{ cm.mentions }}{% endif %}</small></li>{% else %}<li>No comments yet.</li>{% endfor %}</ul>
+<form method="post" action="/boxes/{{ box.id }}/comment"><textarea name="body" placeholder="Comment… use @name to mention a teammate"></textarea><button>Add comment</button></form>
+<h2>Files</h2><ul>{% for f in files %}<li>{{ f.filename }} ({{ f.source }}, {{ f.size }} bytes)</li>{% else %}<li>No files.</li>{% endfor %}</ul>
+<form method="post" action="/boxes/{{ box.id }}/attach" enctype="multipart/form-data" class="inline"><input type="file" name="file"><button>Upload file</button></form>
+<form method="post" action="/boxes/{{ box.id }}/attach" class="inline"><input type="hidden" name="source" value="drive"><input name="drive_name" placeholder="Google Drive file name"><button>Attach from Drive (demo slot)</button></form>
+<h2>Tasks</h2><ul>{% for t in tasks %}<li>{% if t.done %}✅{% else %}⬜{% endif %} {{ t.title }} — {{ t.assignee }} due {{ t.due }}</li>{% endfor %}</ul>
+<h2>Calls</h2><ul>{% for cl in calls %}<li>{{ cl.duration_min }} min — {{ cl.notes }} ({{ cl.outcome }})</li>{% endfor %}</ul>
+<form method="post" action="/boxes/{{ box.id }}/call" class="inline"><input name="duration_min" type="number" placeholder="Minutes"><input name="notes" placeholder="Call notes"><input name="outcome" placeholder="Outcome"><label><input type="checkbox" name="followup" value="1"> Suggest follow-up task</label><button>Log call</button></form>
+<h2>Meetings</h2><ul>{% for mt in meetings %}<li>{{ mt.title }} — {{ mt.when_at }}<br><small>{{ mt.notes }}</small>{% if mt.agenda %}<br><b>Agenda:</b> {{ mt.agenda }}{% endif %}</li>{% endfor %}</ul>
+<form method="post" action="/boxes/{{ box.id }}/meeting" class="inline"><input name="title" placeholder="Meeting title" required><input name="when_at" placeholder="2026-12-22 10:00"><input name="notes" placeholder="Notes"><label><input type="checkbox" name="ai_agenda" value="1"> AI agenda (stub/BYOK)</label><button>Add meeting</button></form>
+<h2>Activity timeline</h2><ul>{% for t in timeline %}<li>[{{ t.kind }}] {{ t.body }} <small>{{ t.created_at }} · {{ t.actor }}</small></li>{% endfor %}</ul>
+{% if user.role=='admin' %}<form method="post" action="/boxes/{{ box.id }}/delete" onsubmit="return confirm('Delete this box?')"><button>Delete box</button></form>{% endif %}
+{% endblock %}

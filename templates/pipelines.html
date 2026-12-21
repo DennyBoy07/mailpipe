@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Pipelines{% endblock %}
+{% block content %}<h1>Pipelines</h1><p><a class="btn" href="/pipelines/new">+ New pipeline</a></p>
+{% for p, stages, count in pipelines %}<div class="card"><h2><a href="/pipelines/{{ p.id }}">{{ p.name }}</a></h2>
+<p>{{ count }} boxes · stages: {{ stages|map(attribute='name')|join(' → ') }} · template: {{ p.template }} · {% if p.shared %}shared with team{% else %}private{% endif %}</p>
+{% if user.role=='admin' %}<form method="post" action="/pipelines/{{ p.id }}/delete" onsubmit="return confirm('Delete this pipeline and all its boxes?')"><button>Delete</button></form>{% endif %}</div>{% endfor %}
+{% endblock %}

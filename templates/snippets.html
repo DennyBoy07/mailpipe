@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Snippets{% endblock %}
+{% block content %}<h1>Snippets</h1><p>Reusable, shareable email templates for the whole team.</p>
+{% for s in snippets %}<div class="card"><h3>{{ s.name }} {% if s.shared %}<span class="tag">shared</span>{% endif %}</h3>
+<p><b>{{ s.subject }}</b></p><pre>{{ s.body }}</pre>
+<form method="post" action="/snippets/{{ s.id }}/delete"><button>Delete</button></form></div>{% endfor %}
+<h2>New snippet</h2><form method="post"><label>Name <input name="name" required></label>
+<label>Subject <input name="subject"></label><label>Body <textarea name="body" required></textarea></label>
+<label><input type="checkbox" name="shared" value="1" checked> Share with team</label><button>Save snippet</button></form>
+{% endblock %}

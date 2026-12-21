@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Mail Merge{% endblock %}
+{% block content %}<h1>Mail Merge</h1>
+<table><tr><th>Name</th><th>Subject</th><th>Status</th><th>Follow-up</th></tr>
+{% for m in merges %}<tr><td><a href="/merge/{{ m.id }}">{{ m.name }}</a></td><td>{{ m.subject }}</td><td>{{ m.status }}</td><td>{% if m.followup_days %}after {{ m.followup_days }} days{% else %}—{% endif %}</td></tr>{% endfor %}</table>
+<h2>New mail merge</h2><form method="post"><label>Name <input name="name" required></label>
+<label>Subject <input name="subject" placeholder="Use {{first_name}} variables" required></label>
+<label>Body <textarea name="body" placeholder="Hi {{first_name}}, … {{track_pixel}} adds the open-tracking pixel"></textarea></label>
+<label>Pipeline <select name="pipeline_id"><option value="">—</option>{% for p in pipelines %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
+<label>Auto follow-up after (days) <input name="followup_days" type="number" value="0"></label>
+<label>Follow-up body <textarea name="followup_body"></textarea></label>
+<button>Create mail merge</button></form>
+<p>Send limits: 50/day in demo mode; 1,500/day with Gmail connected (Google Workspace), 400/day for personal @gmail.com accounts — Google's limits, inherited by MailPipe.</p>
+{% endblock %}

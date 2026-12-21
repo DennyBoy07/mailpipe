@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Automations{% endblock %}
+{% block content %}<h1>Automations</h1><p>Trigger-based multi-step automations. Templates: auto follow-up on new box, stage-change webhook, idle-box reminder.</p>
+<table><tr><th>Name</th><th>Trigger</th><th>Action</th><th>Pipeline</th><th>Enabled</th><th></th></tr>
+{% for a in automations %}<tr><td>{{ a.name }}</td><td>{{ a.trigger }}</td><td>{{ a.action }}</td><td>{{ a.pipeline_id or "any" }}</td><td>{{ "yes" if a.enabled else "no" }}</td><td><form method="post" action="/automations/{{ a.id }}/toggle"><button>Toggle</button></form></td></tr>{% endfor %}</table>
+<h2>New automation</h2><form method="post"><label>Name <input name="name" required></label>
+<label>Trigger <select name="trigger">{% for t in triggers %}<option value="{{ t }}">{{ t }}</option>{% endfor %}</select></label>
+<label>Action <select name="action">{% for a in actions %}<option value="{{ a }}">{{ a }}</option>{% endfor %}</select></label>
+<label>Pipeline <select name="pipeline_id"><option value="">Any</option>{% for p in pipelines %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
+<label>Task title (for create_task) <input name="cfg_title"></label>
+<label>Comment body (for add_comment) <input name="cfg_body"></label>
+<label>Target stage (for change_stage) <input name="cfg_stage"></label>
+<button>Create automation</button></form>
+{% endblock %}

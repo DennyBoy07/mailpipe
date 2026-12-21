@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}<h1>Dashboard</h1>
+<p>Welcome, {{ user.name }}. Your pipelines, tasks and recent activity — the CRM that lives in Gmail.</p>
+<div class="cards">{% for p in pipelines %}<div class="card"><h2><a href="/pipelines/{{ p.id }}">{{ p.name }}</a></h2>
+<p>{{ stats[p.id].boxes }} boxes · pipeline value ${{ "%.0f"|format(stats[p.id].value) }}</p></div>{% endfor %}</div>
+<h2>Tasks due</h2><ul>{% for t in tasks %}<li>{{ t.title }} — due {{ t.due or "anytime" }} ({{ t.assignee }})</li>{% else %}<li>No open tasks.</li>{% endfor %}</ul>
+<h2>Snoozed threads coming back soon</h2><ul>{% for s in snoozed %}<li>{{ s.subject }} — back {{ s.bring_back }}</li>{% else %}<li>Nothing snoozed.</li>{% endfor %}</ul>
+<h2>Recent activity</h2><ul>{% for r in recent %}<li>[{{ r.kind }}] {{ r.body }} <small>{{ r.created_at }}</small></li>{% endfor %}</ul>
+<p><a href="/pipelines">All pipelines</a> · <a href="/reports">Reports</a> · <a href="/import">Import CSV</a></p>
+{% endblock %}

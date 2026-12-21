@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Search{% endblock %}
+{% block content %}<h1>Search: “{{ q }}”</h1>
+<h2>Boxes</h2><ul>{% for b in boxes %}<li><a href="/boxes/{{ b.id }}">{{ b.name }}</a></li>{% else %}<li>No boxes match.</li>{% endfor %}</ul>
+<h2>Contacts</h2><ul>{% for c in contacts %}<li><a href="/contacts/{{ c.id }}">{{ c.name }}</a> — {{ c.email }}</li>{% else %}<li>No contacts match.</li>{% endfor %}</ul>
+{% endblock %}

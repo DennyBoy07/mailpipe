@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}New pipeline{% endblock %}
+{% block content %}<h1>New pipeline</h1>
+<form method="post"><label>Name <input name="name" required></label>
+<label>Template <select name="template"><option value="blank">Blank</option><option value="sales">Sales</option><option value="fundraising">Fundraising</option><option value="hiring">Hiring</option><option value="support">Support</option></select></label>
+<label>Or describe it — AI pipeline creator (local stub, or BYOK key in Settings) <input name="ai_description" placeholder="e.g. onboarding new clients"></label>
+<button type="submit">Create pipeline</button></form>{% endblock %}

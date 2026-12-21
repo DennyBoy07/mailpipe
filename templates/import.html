@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Import{% endblock %}
+{% block content %}<h1>Import</h1>
+<p>Import a CSV or Excel (.xlsx) file into a pipeline (columns: Box, Stage, plus any column name). Google Sheets import: paste a published-sheet CSV URL into the file field via download, or connect Sheets sync in Settings.</p>
+<form method="post" enctype="multipart/form-data"><label>Pipeline <select name="pipeline_id">{% for p in pipelines %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
+<label>CSV or .xlsx file <input type="file" name="file" accept=".csv,.xlsx" required></label>
+<button>Import CSV</button></form>
+<p>Duplicate rows are matched by box name on re-import; missing stages/tags are auto-created.</p>
+{% endblock %}

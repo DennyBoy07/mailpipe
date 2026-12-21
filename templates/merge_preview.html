@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Preview — {{ merge.name }}{% endblock %}
+{% block content %}<h1>Preview</h1><p><b>Subject:</b> {{ subject }}</p><pre>{{ body }}</pre>
+<p><a href="/merge/{{ merge.id }}">Back to mail merge</a></p>{% endblock %}

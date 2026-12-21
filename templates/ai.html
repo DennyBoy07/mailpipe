@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}AI{% endblock %}
+{% block content %}<h1>AI features</h1>
+<p>LLM key configured: <b>{{ "yes (BYOK)" if llm_configured else "no — local stub mode" }}</b>. Add a key in Settings → Integrations to use live model calls. AI features are free in MailPipe — no credit metering.</p>
+<h2>Deal summary / Q&amp;A</h2><form method="post" action="/ai/deal_summary"><select name="box_id">{% for b in boxes %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}</select><button>Summarise deal</button></form>
+<h2>AI autofill</h2><form method="post" action="/ai/autofill"><select name="box_id">{% for b in boxes %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}</select><button>Autofill suggestion</button></form>
+<h2>AI pipeline creator</h2><form method="post" action="/ai/pipeline_creator"><input name="prompt" placeholder="Describe a business process…"><button>Create pipeline plan</button></form>
+<h2>AI formula writer</h2><form method="post" action="/ai/formula"><input name="prompt" placeholder="e.g. 10% of the deal value"><button>Write formula</button></form>
+<p>Results are returned as JSON (the extension and API consume them). In stub mode the result is clearly labelled "local stub".</p>
+{% endblock %}

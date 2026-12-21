@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Contacts{% endblock %}
+{% block content %}<h1>Contacts</h1>
+<table><tr><th>Name</th><th>Email</th><th>Title</th><th>Company</th><th>Already contacted?</th></tr>
+{% for c in contacts %}<tr><td><a href="/contacts/{{ c.id }}">{{ c.name }}</a></td><td>{{ c.email }}</td><td>{{ c.title }}</td><td>{{ c.company }}</td><td>{% if warned[c.id] %}⚠️ already contacted by a teammate{% else %}—{% endif %}</td></tr>{% endfor %}</table>
+<h2>Add contact</h2><form method="post" class="inline"><input name="name" placeholder="Name" required><input name="email" type="email" placeholder="Email"><input name="title" placeholder="Title"><input name="company" placeholder="Company"><input name="phone" placeholder="Phone"><button>Add</button></form>
+<p><a href="/export/contacts">Export contacts (CSV)</a></p>{% endblock %}

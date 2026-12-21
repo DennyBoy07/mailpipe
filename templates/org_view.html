@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}{{ org.name }}{% endblock %}
+{% block content %}<h1>{{ org.name }}</h1><p>{{ org.domain }} · {{ org.industry }}</p><p>{{ org.notes }}</p>
+<h2>Boxes</h2><ul>{% for b in boxes %}<li><a href="/boxes/{{ b.id }}">{{ b.name }}</a></li>{% else %}<li>None.</li>{% endfor %}</ul>
+<h2>People</h2><ul>{% for c in contacts %}<li><a href="/contacts/{{ c.id }}">{{ c.name }}</a> — {{ c.title }}</li>{% else %}<li>None.</li>{% endfor %}</ul>
+{% endblock %}

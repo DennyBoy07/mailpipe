@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Reports{% endblock %}
+{% block content %}<h1>Reports &amp; dashboards</h1>
+{% for r in report %}<div class="card"><h2>{{ r.pipeline.name }}</h2>
+<p>Total pipeline value: <b>${{ "%.0f"|format(r.total_value) }}</b> · Timeline activity events: {{ r.activity }}</p>
+<p>Activity by kind: {% for kind, n in r.by_kind %}{{ kind }} {{ n }} · {% endfor %}</p>
+<h3>Funnel</h3><table><tr><th>Stage</th><th>Boxes</th><th>Value</th></tr>
+{% for f in r.funnel %}<tr><td>{{ f.stage }}</td><td>{{ f.count }}</td><td>${{ "%.0f"|format(f.value) }}</td></tr>{% endfor %}</table>
+<p><a href="/reports/export/{{ r.pipeline.id }}">Export CSV</a> · <a href="/reports/export/{{ r.pipeline.id }}?format=json">Export JSON</a></p></div>{% endfor %}
+<h2>Scheduled exports</h2><ul>{% for e in exports %}<li>Pipeline {{ e.pipeline_id }} → {{ e.destination }} ({{ e.frequency }}) {% if e.enabled %}enabled{% else %}paused{% endif %}</li>{% else %}<li>None scheduled.</li>{% endfor %}</ul>
+<form method="post" action="/reports/scheduled-export" class="inline"><input name="pipeline_id" type="number" value="1"><select name="destination"><option value="csv">CSV download</option><option value="sheets">Google Sheets (BYOK slot)</option></select><select name="frequency"><option value="daily">Daily</option><option value="weekly" selected>Weekly</option><option value="monthly">Monthly</option></select><button>Schedule export</button></form>
+{% endblock %}

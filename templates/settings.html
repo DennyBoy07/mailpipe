@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Settings{% endblock %}
+{% block content %}<h1>Settings &amp; integrations</h1>
+{% if user.role!='admin' %}<p>Only admins can change settings. You are signed in as {{ user.role }}.</p>{% endif %}
+<form method="post">
+<h2>AI (bring your own key)</h2>
+<label>LLM API key (OpenAI / Anthropic / Gemini — any provider, stored locally) <input name="llm_api_key" value="{{ llm_key }}" placeholder="sk-… (leave blank for local stub)"></label>
+<label>LinkedIn API key (for live enrichment) <input name="linkedin_api_key" value="{{ linkedin_key }}" placeholder="leave blank for local stub"></label>
+<h2>Gmail / Google</h2>
+<label>Gmail connected? <select name="gmail_connected"><option value="" {% if not gmail_connected %}selected{% endif %}>No — demo mode</option><option value="1" {% if gmail_connected %}selected{% endif %}>Yes — OAuth connected</option></select></label>
+<label>Google Sheets sync URL <input name="sheets_sync_url" value="{{ sheets_url }}"></label>
+<h2>Messaging</h2>
+<label>Slack webhook URL <input name="slack_webhook_url" value="{{ slack_url }}"></label>
+<label>Zapier webhook URL <input name="zapier_webhook_url" value="{{ zapier_url }}"></label>
+<h2>Integration status</h2>
+<table><tr><th>Integration</th><th>Kind</th><th>Status</th><th>Mark</th></tr>
+{% for i in integrations %}<tr><td>{{ i.name }}</td><td>{{ i.kind }}</td><td>{{ i.status }}</td><td><label><input type="checkbox" name="integration_demo" value="{{ i.name }}" {% if i.status=='demo' %}checked{% endif %}> demo</label> <label><input type="checkbox" name="integration_connected" value="{{ i.name }}" {% if i.status=='connected' %}checked{% endif %}> connected</label></td></tr>{% endfor %}</table>
+{% if user.role=='admin' %}<button type="submit">Save settings</button>{% endif %}</form>
+<p><a href="/team">Team &amp; roles</a> · <a href="/billing">Billing</a> · <a href="/support">Support</a> · <a href="/audit">Audit log</a> · <a href="/account/export">Export my data</a></p>
+<form method="post" action="/account/delete" onsubmit="return confirm('Delete your account and data?')"><button>Delete my account &amp; data</button></form>
+{% endblock %}

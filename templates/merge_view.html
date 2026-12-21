@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ merge.name }}{% endblock %}
+{% block content %}<h1>{{ merge.name }}</h1><p>Subject: {{ merge.subject }} · Status: {{ merge.status }}</p>
+<p><a href="/merge/{{ merge.id }}/preview">Preview with sample data</a></p>
+<h2>Recipients</h2><table><tr><th>Name</th><th>Email</th><th>Status</th><th>Opened</th><th>Clicked</th></tr>
+{% for r in recipients %}<tr><td>{{ r.name }}</td><td>{{ r.email }}</td><td>{{ r.status }}</td><td>{{ "yes" if r.opened else "no" }}</td><td>{{ "yes" if r.clicked else "no" }}</td></tr>{% endfor %}</table>
+<form method="post" action="/merge/{{ merge.id }}/recipients" class="inline"><select name="contact_ids" multiple size="4">{% for c in contacts %}<option value="{{ c.id }}">{{ c.name }} ({{ c.email }})</option>{% endfor %}</select><button>Add recipients</button></form>
+<form method="post" action="/merge/{{ merge.id }}/send" onsubmit="return confirm('Send this mail merge? Demo mode queues to the local outbox.')"><button>Send mail merge</button></form>
+<p>Follow-ups stop automatically when a recipient replies (reply tracking is a Gmail BYOK feature — demo marks replies manually in the recipient table).</p>
+{% endblock %}

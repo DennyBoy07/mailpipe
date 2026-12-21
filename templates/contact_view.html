@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ contact.name }}{% endblock %}
+{% block content %}<h1>{{ contact.name }}</h1><p>{{ contact.title }} · {{ contact.company }} · {{ contact.email }} · {{ contact.phone }}</p>
+<p>{{ contact.notes }}</p>
+<h2>Enrichment</h2><p>{{ contact.enriched or "No enrichment yet." }}</p>
+<form method="post" action="/contacts/{{ contact.id }}/enrich"><button>Enrich (LinkedIn BYOK slot / local stub)</button></form>
+<h2>Boxes this contact appears in</h2><ul>{% for b in boxes %}<li><a href="/boxes/{{ b.id }}">{{ b.name }}</a></li>{% else %}<li>None.</li>{% endfor %}</ul>
+<h2>Full email history timeline</h2><ul>{% for t in timeline %}<li>[{{ t.kind }}] {{ t.body }} <small>{{ t.created_at }}</small></li>{% endfor %}</ul>
+{% endblock %}

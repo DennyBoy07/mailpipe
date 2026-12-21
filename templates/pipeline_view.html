@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}{{ pipeline.name }}{% endblock %}
+{% block content %}<h1>{{ pipeline.name }}</h1>
+<p>Template: {{ pipeline.template }} · {% if pipeline.shared %}Shared pipeline — the whole team sees the same records{% endif %}</p>
+<form method="get" class="inline"><label>Min value <input name="min_value" type="number" step="any"></label>
+<label>Stage <select name="stage"><option value="">All</option>{% for s in stages %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+<button>Filter</button></form>
+<p>Saved views: {% for v in saved %}<span class="tag">{{ v.name }}</span>{% endfor %}</p>
+<form method="post" action="/pipelines/{{ pipeline.id }}/view" class="inline"><input name="name" placeholder="Save current view as…" required><button>Save view</button></form>
+<h2>Kanban</h2><div class="kanban">{% for s in stages %}<div class="col"><h3 style="border-top:4px solid {{ s.color }}">{{ s.name }} ({{ grouped[s.id]|length }})</h3>
+{% for b, vals in grouped[s.id] %}<div class="boxcard"><a href="/boxes/{{ b.id }}"><b>{{ b.name }}</b></a>
+{% for c in columns %}{% if c.kind=='currency' %}<br>{{ c.name }}: ${{ vals.get(c.id,'') }}{% endif %}{% endfor %}
+<form method="post" action="/boxes/{{ b.id }}/move" class="inline"><select name="stage_id">{% for s2 in stages %}<option value="{{ s2.id }}" {% if s2.id==b.stage_id %}selected{% endif %}>{{ s2.name }}</option>{% endfor %}</select><button>Move</button></form></div>{% endfor %}
+{% endfor %}</div></div>
+<h2>Table</h2><table><tr><th>Box</th><th>Stage</th>{% for c in columns %}<th>{{ c.name }} ({{ c.kind }})</th>{% endfor %}</tr>
+{% for s in stages %}{% for b, vals in grouped[s.id] %}<tr><td><a href="/boxes/{{ b.id }}">{{ b.name }}</a></td><td>{{ s.name }}</td>{% for c in columns %}<td>{{ vals.get(c.id,'') }}</td>{% endfor %}</tr>{% endfor %}{% endfor %}</table>
+<h2>Add box</h2><form method="post" action="/boxes/new" class="inline"><input type="hidden" name="pipeline_id" value="{{ pipeline.id }}">
+<input name="name" placeholder="Box name" required><input name="thread_id" placeholder="Gmail thread id (optional)">
+<button>Add box</button></form>
+<h2>Add stage</h2><form method="post" action="/pipelines/{{ pipeline.id }}/stage" class="inline"><input name="name" placeholder="Stage name" required><input name="color" type="color" value="#4f46e5"><button>Add stage</button></form>
+<h2>Add column</h2><form method="post" action="/pipelines/{{ pipeline.id }}/column" class="inline"><input name="name" placeholder="Column name" required>
+<select name="kind"><option value="text">Text</option><option value="currency">Currency</option><option value="number">Number</option><option value="percent">Percent</option><option value="date">Date</option><option value="dropdown">Dropdown</option><option value="tag">Tag</option><option value="people">People</option><option value="formula">Formula</option><option value="action">Action button</option><option value="magic">Magic (auto)</option></select>
+<input name="options" placeholder="Dropdown options, comma-separated"><input name="formula" placeholder="Formula e.g. Value * 0.1">
+<select name="action"><option value="">— action —</option><option value="create_task">Create follow-up task</option><option value="add_to_merge">Add contacts to mail merge</option></select>
+<button>Add column</button></form>
+<p><a href="/reports/export/{{ pipeline.id }}">Export this pipeline (CSV)</a> · <a href="/reports/export/{{ pipeline.id }}?format=json">JSON</a> · <a href="/import">Import CSV</a></p>
+{% if user.role=='admin' %}<h2>Per-pipeline roles</h2>
+<ul>{% for r in roles %}<li>User {{ r.user_id }}: {{ r.role }}</li>{% else %}<li>No overrides — global team roles apply.</li>{% endfor %}</ul>
+<form method="post" action="/pipelines/{{ pipeline.id }}/role" class="inline"><select name="user_id">{% for u in users %}<option value="{{ u.id }}">{{ u.email }}</option>{% endfor %}</select>
+<select name="role"><option value="admin">admin</option><option value="member">member</option><option value="viewer">viewer</option></select><button>Set pipeline role</button></form>{% endif %}
+{% endblock %}

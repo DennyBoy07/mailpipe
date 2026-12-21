@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Send later{% endblock %}
+{% block content %}<h1>Send later</h1>
+<p>Schedule an email to send at a later date/time. In demo mode it waits in the local queue; with Gmail connected (Settings → Integrations) it is created as a Gmail Draft for real delivery.</p>
+<table><tr><th>To</th><th>Subject</th><th>Send at</th><th>Status</th></tr>
+{% for s in sends %}<tr><td>{{ s.to_email }}</td><td>{{ s.subject }}</td><td>{{ s.send_at }}</td><td>{{ s.status }}</td></tr>{% else %}<tr><td colspan="4">Nothing scheduled.</td></tr>{% endfor %}</table>
+<h2>Schedule an email</h2><form method="post"><label>To <input name="to_email" type="email" required></label>
+<label>Subject <input name="subject" required></label>
+<label>Body <textarea name="body"></textarea></label>
+<label>Send at <input name="send_at" type="datetime-local" required></label>
+<button>Schedule send</button></form>
+{% endblock %}

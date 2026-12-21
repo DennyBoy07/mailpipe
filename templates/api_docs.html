@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}API &amp; MCP{% endblock %}
+{% block content %}<h1>API, webhooks &amp; MCP</h1>
+<h2>REST API</h2><p>Base: <code>/api/v1/…</code> · Auth: <code>X-API-Key</code> header. Endpoints: <code>GET/POST /pipelines</code>, <code>GET/POST /pipelines/&lt;id&gt;/boxes</code>, <code>GET/PATCH /boxes/&lt;id&gt;</code>, <code>GET/POST /contacts</code>, <code>GET /threads/&lt;thread_id&gt;</code> (used by the Chrome extension).</p>
+<h2>Your API keys</h2><ul>{% for k in keys %}<li>{{ k.label }} — created {{ k.created_at }} <small>(key hidden after creation)</small></li>{% endfor %}</ul>
+<form method="post" action="/api-keys" class="inline"><input name="label" placeholder="Key label"><button>Create API key</button></form>
+<h2>Webhooks</h2><ul>{% for wh in webhooks %}<li>{{ wh.event }} → {{ wh.url }}</li>{% else %}<li>None yet.</li>{% endfor %}</ul>
+<form method="post" action="/webhooks" class="inline"><input name="url" placeholder="https://…/hook" required><input name="event" value="box.stage_changed"><button>Add webhook</button></form>
+<h2>MCP server</h2><p>Endpoint: <code>POST /mcp</code> — JSON-RPC style. <code>tools/list</code> returns find_deals, update_box, log_interaction, pipeline_summary. Claude/ChatGPT/Gemini can call these to find deals, update records and log interactions in natural language.</p>
+<p><a href="/mcp">GET /mcp (tool list)</a></p>
+{% endblock %}
