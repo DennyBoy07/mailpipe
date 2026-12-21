@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Snooze{% endblock %}
+{% block content %}<h1>Snooze / Remind-me</h1>
+<table><tr><th>Thread</th><th>Subject</th><th>Bring back</th><th></th></tr>
+{% for s in snoozes %}<tr><td>{{ s.thread_id }}</td><td>{{ s.subject }}</td><td>{{ s.bring_back }}</td><td>{% if not s.done %}<form method="post" action="/snooze/{{ s.id }}/done"><button>Mark back</button></form>{% else %}done{% endif %}</td></tr>{% endfor %}</table>
+<h2>Snooze a thread</h2><form method="post" class="inline"><select name="thread_id">{% for t in threads %}<option value="{{ t.thread_id }}">{{ t.subject }}</option>{% endfor %}</select>
+<input name="subject" placeholder="Subject"><select name="when"><option value="1">In 1 hour</option><option value="24" selected>Tomorrow</option><option value="168">Next week</option><option value="custom">Custom date</option></select>
+<input name="custom_date" type="date"><button>Snooze</button></form>
+<h2>Thread splitter</h2><p>Break one Gmail thread into two separate conversations.</p>
+{% for t in threads %}<form method="post" action="/threads/{{ t.thread_id }}/split" class="inline"><b>{{ t.subject }}</b><input name="new_subject" placeholder="New thread subject"><button>Split thread</button></form>{% endfor %}
+<h2>Streak Share</h2><p>Create a public viewing link for an email thread:</p>
+<form method="post" action="/share/new" class="inline"><select name="thread_id">{% for t in threads %}<option value="{{ t.thread_id }}">{{ t.subject }}</option>{% endfor %}</select><input name="subject" placeholder="Subject"><button>Create share link</button></form>
+{% endblock %}
