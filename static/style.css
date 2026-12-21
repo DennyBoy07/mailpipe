@@ -1,0 +1,26 @@
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1f2937;background:#f8fafc}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#1e1b4b;color:#fff;padding:10px 16px}
+header a{color:#e0e7ff;text-decoration:none;margin-right:10px}
+header .logo{font-weight:800;color:#fff;font-size:1.2em}
+header .search input{padding:6px;border-radius:6px;border:0}
+header .user{margin-left:auto;font-size:.85em}
+main{max-width:1100px;margin:0 auto;padding:16px}
+footer{text-align:center;color:#64748b;font-size:.85em;padding:20px}
+h1{font-size:1.5em}h2{font-size:1.2em;margin-top:24px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;background:#fff;margin:10px 0}
+th,td{border:1px solid #e2e8f0;padding:8px;text-align:left;font-size:.92em}
+th{background:#f1f5f9}
+input,select,textarea{padding:8px;border:1px solid #cbd5e1;border-radius:6px;margin:4px;font-size:1em;max-width:100%}
+textarea{width:100%;min-height:90px}
+button,.btn{background:#4f46e5;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover{background:#4338ca}
+.flash{background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;margin-bottom:12px}
+.inline{display:inline-block;margin-right:8px}
+.kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.kanban .col{flex:0 0 240px;background:#f1f5f9;border-radius:8px;padding:8px}
+.boxcard{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px;margin:6px 0}
+.tag{background:#e0e7ff;color:#3730a3;border-radius:999px;padding:2px 8px;font-size:.8em}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+@media(max-width:700px){.kanban{flex-direction:column}.kanban .col{flex:1 1 auto}header nav{display:flex;flex-wrap:wrap}}
